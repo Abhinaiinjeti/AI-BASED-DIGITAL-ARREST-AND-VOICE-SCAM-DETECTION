@@ -1,0 +1,50 @@
+sequenceDiagram
+    autonumber
+    actor User as User / Citizen
+    participant UI as React Frontend
+    participant API as FastAPI Backend
+    participant Audio as AudioService (FFmpeg + Whisper)
+    participant NLP as TextPreprocessor
+    participant Model as XLM-RoBERTa (Predictor)
+    participant Ind as IndicatorEngine
+    participant Risk as RiskEngine
+    participant DB as SQLite Database
+
+    User->>UI: Submit Message / Call Audio
+    UI->>API: POST /api/analyze/text (or /analyze/audio)
+    
+    opt Audio Input
+        API->>Audio: validate_audio_file(file)
+        Audio->>Audio: FFmpeg convert to 16kHz PCM WAV
+        Audio->>Audio: check_audio_energy(RMS)
+        Audio->>Audio: WhisperModel.transcribe()
+        Audio-->>API: {transcript, duration, language}
+    end
+
+    API->>NLP: clean_text(raw_text)
+    NLP-->>API: cleaned_text
+    
+    par Dual Inference & Rule Scanning
+        API->>Model: predict(cleaned_text)
+        Model->>Model: SentencePiece tokenize(max_len=128)
+        Model->>Model: Forward pass through 12-layer Transformer
+        Model->>Model: Softmax probabilities + Category predict
+        Model-->>API: {label, confidence, scam_probability, scam_category, latency_ms}
+    and Rule Scanning
+        API->>Ind: scan_indicators(raw_text)
+        Ind->>Ind: Regex matching across 6 dimensions
+        Ind->>Ind: Extract verbatim quotes & assign severity
+        Ind-->>API: [IndicatorItem, ...]
+    end
+
+    API->>Risk: calculate_risk(ml_pred, indicators)
+    Risk->>Risk: S_raw = P_scam * 45 + Sum(W_sev) + Delta_DA
+    Risk->>Risk: Map to Tier (LOW, SUSPICIOUS, HIGH, VERY HIGH)
+    Risk->>Risk: Generate official legal advisory
+    Risk-->>API: {risk_score, risk_level, is_digital_arrest, recommendation}
+
+    API->>DB: record_analysis(metadata, privacy-first)
+    DB-->>API: record_id
+
+    API->>UI: AnalysisResponse JSON (Risk, Indicators, Pipeline Stages)
+    UI->>User: Render Risk Gauge, Pipeline Animation, Advisory

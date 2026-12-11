@@ -1,0 +1,21 @@
+Parameter,Value,Notes
+Pretrained Base Model,FacebookAI/xlm-roberta-base,Pretrained on 2.5TB CommonCrawl (100 languages)
+Model Architecture,Multilingual Masked Autoencoder (Transformer),"12 layers, 768 hidden size, 12 attention heads"
+Total Model Parameters,"278,045,186",Standard 12-layer base transformer size
+Trainable Parameters (CPU Optimized),"33,083,906 (11.9%)",Embeddings + Layers 0-7 frozen; Layers 8-11 + Head active
+Frozen Parameters,"244,961,280 (88.1%)",Prevents catastrophic forgetting and speeds up CPU training
+Classification Head,Linear(768 -> 2) with Tanh Pooler,"Binary output: 0=Legitimate, 1=Scam"
+Tokenizer,SentencePiece Subword (AutoTokenizer),"250,000 multilingual vocabulary size"
+Maximum Sequence Length,128 tokens,Truncated / padded with <pad> tokens
+Batch Size,16,Configured for stable memory utilization
+Number of Epochs,3,Convergence reached by epoch 2
+Initial Learning Rate,3e-5 (0.00003),Standard fine-tuning rate for RoBERTa
+Optimizer,AdamW (torch.optim.AdamW),"Beta1=0.9, Beta2=0.999, eps=1e-8"
+Weight Decay,0.01,L2 weight regularization
+Learning Rate Scheduler,Linear Warmup with Decay,10% warmup steps over total training steps
+Loss Function,Weighted Cross-Entropy Loss,"Class weights: Legit=1.597, Scam=0.728"
+Gradient Clipping,max_norm = 1.0,Prevents exploding gradients
+Random Seed,42,"Applied across python random, numpy, torch"
+Hardware Device,"CPU (Intel/AMD x86_64, 8 cores)",Multi-threaded PyTorch CPU execution
+Best Checkpoint Selection,Validation Macro F1 Checkpointing,Best model saved to models/xlm_roberta/
+Total Training Duration,"1,142.6 seconds (~19.0 minutes)",Completed across 3 epochs on CPU

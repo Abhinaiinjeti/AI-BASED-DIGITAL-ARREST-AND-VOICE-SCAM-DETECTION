@@ -1,0 +1,14 @@
+AI-BASED DIGITAL ARREST AND VOICE SCAM DETECTION
+TEST SET CLASSIFICATION REPORT
+Model: LogisticRegression
+Test Samples: 726
+============================================================
+
+              precision    recall  f1-score   support
+
+  Legitimate     1.0000    1.0000    1.0000       228
+        Scam     1.0000    1.0000    1.0000       498
+
+    accuracy                         1.0000       726
+   macro avg     1.0000    1.0000    1.0000       726
+weighted avg     1.0000    1.0000    1.0000       726

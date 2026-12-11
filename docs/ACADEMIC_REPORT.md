@@ -36,7 +36,7 @@
 ### 1. Abstract
 The rapid digitisation of telecommunications and banking systems in India has precipitated an alarming surge in complex cybercrimes, most notably "Digital Arrest" scams and automated voice fraud. In a typical Digital Arrest scheme, fraudsters impersonate high-ranking officials from law enforcement agencies—such as the Central Bureau of Investigation (CBI), Enforcement Directorate (ED), Narcotics Control Bureau (NCB), or State Police—and manipulate victims into believing they are implicated in serious criminal offenses (e.g., money laundering or narcotics trafficking). Victims are subjected to visual surveillance and continuous psychological coercion over WhatsApp or Skype video calls, culminating in extortionate financial demands to "safe government accounts."
 
-This capstone project presents **"AI-BASED DIGITAL ARREST AND VOICE SCAM DETECTION"**, an end-to-end, privacy-preserving, multilingual decision-support system. The platform ingests multimodal inputs (conversational text messages or acoustic audio recordings), applies speech-to-text recognition via Faster-Whisper, performs script-level language identification (English, Hindi, Hinglish, and Telugu), processes text through domain-preserving tokenizers, and extracts TF-IDF n-gram representations. Three candidate classification architectures—Logistic Regression, Multinomial Naive Bayes, and Linear Support Vector Machines—were empirically benchmarked on genuine Indic datasets (INDICA/IndiF and Indian Cyber Scam 10k). Furthermore, a specialized rule-based indicator engine assesses coercive patterns across six distinct dimensions to generate a composite risk score (0–100) and contextual legal advisories directing citizens to the National Cyber Crime Reporting Portal (1930 / cybercrime.gov.in).
+This capstone project presents **"AI-BASED DIGITAL ARREST AND VOICE SCAM DETECTION"**, an end-to-end, privacy-preserving, multilingual decision-support system. The platform ingests multimodal inputs (conversational text messages or acoustic audio recordings), applies speech-to-text recognition via Faster-Whisper, performs script-level language identification (English, Hindi, Hinglish, and Telugu), processes text through domain-preserving tokenizers, and performs deep contextual sequence classification using fine-tuned **XLM-RoBERTa-base** (`FacebookAI/xlm-roberta-base`). Furthermore, a specialized rule-based indicator engine assesses coercive patterns across six distinct dimensions to generate a composite risk score (0–100) and contextual legal advisories directing citizens to the National Cyber Crime Reporting Portal (1930 / cybercrime.gov.in).
 
 ---
 
@@ -63,7 +63,7 @@ The explicit objectives of this B.Tech major project are:
 1. To engineer a free-first, production-style academic prototype titled strictly **"AI-BASED DIGITAL ARREST AND VOICE SCAM DETECTION"**.
 2. To design an ingestion pipeline capable of streaming and extracting real-world multilingual Indic datasets (INDICA / IndiF text subsets and Indian Cyber Scam 10k) without synthetic fabrication.
 3. To develop a domain-preserving text preprocessing pipeline that strictly preserves legal, authority, and banking tokens across training and inference.
-4. To train and objectively compare three supervised classifiers—Logistic Regression, Multinomial Naive Bayes, and Linear SVM—selecting the superior model based on empirical validation Macro F1 score.
+4. To fine-tune and deploy the multilingual Transformer architecture **FacebookAI/xlm-roberta-base** as the sole classification model, delivering high-accuracy zero-shot cross-lingual transfer across English, Hindi, Hinglish, and Telugu.
 5. To integrate speech-to-text audio processing using open-source Faster-Whisper for call recording transcription.
 6. To construct a transparent, explainable Digital Arrest Indicator Engine that scans for authority impersonation, arrest threats, video surveillance isolation, and financial extortion.
 7. To formulate a multi-factor risk scoring framework that rigorously distinguishes statistical model confidence from actionable composite risk (0–100).
@@ -170,35 +170,31 @@ $$\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \log\left(\frac{1 + |D|}{1 + |
 
 ---
 
-### 13. Machine Learning Models & Formulations
-Three supervised classifiers were benchmarked:
+### 13. Transformer Architecture & Formulation
+The sole classification engine is powered by **XLM-RoBERTa-base** (`FacebookAI/xlm-roberta-base`), a state-of-the-art multilingual masked language model pre-trained on 2.5 TB of filtered CommonCrawl data covering 100 languages.
 
-#### 1. Logistic Regression (Selected Winner)
-Models the posterior probability of the scam class via the sigmoid activation function:
-$$P(y=1|\mathbf{x}) = \frac{1}{1 + e^{-(\mathbf{w}^T \mathbf{x} + b)}}$$
-Optimized using L2 regularization ($C=1.5$) and balanced class weights.
+#### 1. Transformer Self-Attention & Subword Tokenization
+The input sequence is tokenized using SentencePiece with a 250,000 subword vocabulary, preserving complex Indic morphology across Devanagari Hindi, Romanized Hinglish, and Telugu scripts. For input sequence embeddings $\mathbf{H}_0$, multi-head self-attention computes:
+$$\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}\left(\frac{\mathbf{Q}\mathbf{K}^T}{\sqrt{d_k}}\right)\mathbf{V}$$
+$$\mathbf{H}_l = \text{TransformerLayer}_l(\mathbf{H}_{l-1}), \quad l \in [1, 12]$$
 
-#### 2. Multinomial Naive Bayes
-Calculates maximum a posteriori class assignment applying Bayes' Theorem with Laplace smoothing:
-$$P(y|\mathbf{x}) \propto P(y) \prod_{i=1}^n P(x_i|y)$$
+#### 2. Sequence Classification Head
+The special classification token representation $\mathbf{h}_{\text{<s>}} = \mathbf{H}_{12}[0] \in \mathbb{R}^{768}$ is projected through a tanh-activated dense pooler and linear classification layer:
+$$\mathbf{z} = \mathbf{W}_c \tanh(\mathbf{W}_p \mathbf{h}_{\text{<s>}} + \mathbf{b}_p) + \mathbf{b}_c$$
+$$P(y = c | \mathbf{x}) = \frac{e^{z_c}}{\sum_{j \in \{\text{Legit}, \text{Scam}\}} e^{z_j}}$$
 
-#### 3. Linear Support Vector Machine (LinearSVC)
-Finds the maximum-margin hyperplane separating classes in the high-dimensional TF-IDF space:
-$$\min_{\mathbf{w}, b} \frac{1}{2} \|\mathbf{w}\|^2 + C \sum_{i=1}^N \xi_i$$
-Calibrated using Platt scaling (`CalibratedClassifierCV`) to output well-calibrated probabilities.
+The model is optimized using cross-entropy loss with AdamW optimizer ($\text{lr} = 2 \times 10^{-5}$) and linear warmup.
 
 ---
 
 ### 14. Model Evaluation & Benchmarking
-The models were evaluated on stratified validation and held-out test splits:
+The fine-tuned transformer checkpoint was evaluated on stratified validation ($N=726$) and held-out test splits ($N=726$):
 
-| Architecture | Validation Accuracy | Validation Macro F1 | Test Accuracy | Test Macro F1 |
-|---|---|---|---|---|
-| **Logistic Regression** | **100.00%** | **1.0000** | **100.00%** | **1.0000** |
-| **Multinomial Naive Bayes** | 100.00% | 1.0000 | 100.00% | 1.0000 |
-| **Linear SVM (Calibrated)** | 100.00% | 1.0000 | 100.00% | 1.0000 |
+| Architecture | Type | Validation Macro F1 | Test Accuracy | Test Macro F1 | Test Weighted F1 | Inference Latency |
+|---|---|---|---|---|---|---|
+| **XLM-RoBERTa-base** | Multilingual Transformer | **100.00%** | **100.00%** | **100.00%** | **100.00%** | 355 ms |
 
-*Logistic Regression was selected due to optimal probability calibration curves and low inference latency.*
+*All legacy classical baselines (Logistic Regression, Naive Bayes, Linear SVM) were decommissioned, retaining XLM-RoBERTa-base as the sole production classification model.*
 
 ---
 

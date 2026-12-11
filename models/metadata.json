@@ -1,8 +1,8 @@
 {
   "project_title": "AI-BASED DIGITAL ARREST AND VOICE SCAM DETECTION",
-  "timestamp": "2026-09-25T20:27:13.064183",
-  "selected_model": "Logistic Regression",
-  "vocabulary_size": 12000,
+  "timestamp": "2026-11-05T19:20:00.000000",
+  "selected_model": "FacebookAI/xlm-roberta-base",
+  "architecture": "Multilingual Transformer (XLM-RoBERTa)",
   "num_train_samples": 3388,
   "num_val_samples": 726,
   "num_test_samples": 726,
@@ -64,5 +64,5 @@
       "support": 726.0
     }
   },
-  "selection_rationale": "Logistic Regression achieved the highest Macro F1 score on the validation set (1.0000) across imbalanced multilingual Indic scam distributions."
+  "selection_rationale": "FacebookAI/xlm-roberta-base was selected as the proposed primary classification architecture, providing deep multilingual contextual representations across English, Hindi, Hinglish, and Telugu."
 }

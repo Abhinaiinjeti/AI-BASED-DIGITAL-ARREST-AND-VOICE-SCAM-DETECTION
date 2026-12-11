@@ -81,20 +81,32 @@ export default function VoiceAnalysis() {
           </p>
         </div>
 
-        {/* Language Override */}
-        <div className="flex items-center space-x-2 bg-slate-900/90 p-2 rounded-xl border border-slate-800 text-xs">
-          <Globe2 className="w-4 h-4 text-cyan-400 shrink-0" />
-          <span className="text-slate-400 font-mono text-[11px]">SPEECH LANG:</span>
-          <select
-            value={selectedLanguage}
-            onChange={(e) => setSelectedLanguage(e.target.value)}
-            className="bg-slate-950 border border-slate-700/80 rounded-lg px-2.5 py-1 text-slate-200 text-xs focus:outline-none focus:border-cyan-500"
-          >
-            <option value="auto">Auto-Detect Speech</option>
-            <option value="en">English</option>
-            <option value="hi">Hindi</option>
-            <option value="te">Telugu</option>
-          </select>
+        {/* Configuration Controls (Model & Speech Lang) */}
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Active Model Indicator */}
+          <div className="flex items-center space-x-2 bg-slate-900/90 p-2 rounded-xl border border-slate-800 text-xs">
+            <Cpu className="w-4 h-4 text-cyan-400 shrink-0" />
+            <span className="text-slate-400 font-mono text-[11px]">MODEL:</span>
+            <span className="text-cyan-300 font-mono font-semibold px-2 py-0.5 rounded bg-slate-950 border border-cyan-800/50">
+              XLM-RoBERTa (Transformer)
+            </span>
+          </div>
+
+          {/* Language Override */}
+          <div className="flex items-center space-x-2 bg-slate-900/90 p-2 rounded-xl border border-slate-800 text-xs">
+            <Globe2 className="w-4 h-4 text-cyan-400 shrink-0" />
+            <span className="text-slate-400 font-mono text-[11px]">SPEECH LANG:</span>
+            <select
+              value={selectedLanguage}
+              onChange={(e) => setSelectedLanguage(e.target.value)}
+              className="bg-slate-950 border border-slate-700/80 rounded-lg px-2.5 py-1 text-slate-200 text-xs focus:outline-none focus:border-cyan-500"
+            >
+              <option value="auto">Auto-Detect Speech</option>
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="te">Telugu</option>
+            </select>
+          </div>
         </div>
       </div>
 

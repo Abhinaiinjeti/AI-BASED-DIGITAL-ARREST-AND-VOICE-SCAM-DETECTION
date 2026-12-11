@@ -21,7 +21,7 @@ export async function fetchModelInfo() {
 }
 
 export async function analyzeText(text, language = null) {
-  const payload = { text };
+  const payload = { text, model: 'xlm-roberta' };
   if (language && language !== 'auto') {
     payload.language = language;
   }
@@ -44,6 +44,7 @@ export async function analyzeAudio(audioBlob, fileName = 'recording.wav', langua
   if (language && language !== 'auto') {
     formData.append('language', language);
   }
+  formData.append('model', 'xlm-roberta');
 
   const res = await fetch(`${BASE_URL}/analyze/audio`, {
     method: 'POST',

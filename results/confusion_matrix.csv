@@ -1,0 +1,3 @@
+True Label,Predicted Legitimate,Predicted Scam
+Actual Legitimate,228,0
+Actual Scam,0,498

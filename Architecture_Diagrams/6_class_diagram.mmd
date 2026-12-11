@@ -1,0 +1,56 @@
+classDiagram
+    class ScamPredictor {
+        -tokenizer: AutoTokenizer
+        -model: AutoModelForSequenceClassification
+        -category_classifier: LogisticRegression
+        -vectorizer: TfidfVectorizer
+        -label_encoder: LabelEncoder
+        -device: torch.device
+        +__init__()
+        -_load_artifacts()
+        +predict(raw_text: str) dict
+        -_predict_category(cleaned_text: str) str
+    }
+
+    class TextPreprocessor {
+        +PRESERVED_TOKENS: set
+        +URL_PATTERN: Pattern
+        +PHONE_PATTERN: Pattern
+        +AMOUNT_PATTERN: Pattern
+        +clean_text(text: str) str
+        +transform(texts: list) list
+    }
+
+    class AudioService {
+        +ALLOWED_EXTENSIONS: set
+        +MAX_FILE_SIZE_BYTES: int
+        +MAX_DURATION_SECONDS: int
+        +model_size: str
+        -_get_whisper_model() WhisperModel
+        +validate_audio_file(file_path: Path) dict
+        +transcribe(audio_path: Path, language: str) dict
+    }
+
+    class DigitalArrestIndicatorEngine {
+        -rules: list
+        -_compile_rules() list
+        +scan_indicators(text: str) list
+    }
+
+    class RiskEngine {
+        +SEVERITY_WEIGHTS: dict
+        +ML_BASE_WEIGHT: float
+        +calculate_risk(ml_pred: dict, indicators: list) dict
+        -_generate_recommendation(risk_level: str, is_da: bool, ids: set) str
+    }
+
+    class LanguageService {
+        +TELUGU_RANGE: Pattern
+        +DEVANAGARI_RANGE: Pattern
+        +HINGLISH_WORDS: set
+        +detect_language(text: str) dict
+    }
+
+    ScamPredictor --> TextPreprocessor
+    RiskEngine ..> ScamPredictor : consumes ml_pred
+    RiskEngine ..> DigitalArrestIndicatorEngine : consumes indicators

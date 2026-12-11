@@ -32,15 +32,15 @@ export default function PipelineAnimation({ stages = [], isProcessing = false, i
       icon: Wrench,
     },
     {
-      id: 'tfidf',
-      name: 'TF-IDF Vectorization',
-      desc: 'Unigram & Bigram feature extraction',
+      id: 'representation',
+      name: 'Linguistic Representation',
+      desc: 'Subword Tokenization / N-gram TF-IDF',
       icon: Binary,
     },
     {
       id: 'ml_classifier',
-      name: 'Machine Learning Model',
-      desc: 'Trained Scikit-Learn Classifier',
+      name: 'Scam Classification Engine',
+      desc: 'Multilingual Transformer / ML Baselines',
       icon: BrainCircuit,
     },
     {

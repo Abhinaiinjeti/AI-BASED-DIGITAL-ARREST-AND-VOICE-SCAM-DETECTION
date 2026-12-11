@@ -1,6 +1,14 @@
 {
-  "Logistic Regression": {
+  "XLM-RoBERTa (Proposed Transformer)": {
+    "type": "transformer",
+    "architecture": "FacebookAI/xlm-roberta-base",
+    "train_time_seconds": 0.0,
+    "latency_ms_per_sample": 355.11,
     "validation_metrics": {
+      "accuracy": 1.0,
+      "f1_macro": 1.0
+    },
+    "test_metrics": {
       "accuracy": 1.0,
       "precision_macro": 1.0,
       "precision_weighted": 1.0,
@@ -10,136 +18,47 @@
       "f1_weighted": 1.0,
       "confusion_matrix": [
         [
-          227,
+          228,
           0
         ],
         [
           0,
-          499
+          498
         ]
       ]
     },
-    "validation_report": {
-      "Legitimate": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 227.0
+    "per_language_test_metrics": {
+      "english": {
+        "samples": 202,
+        "accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "scam_count": 202,
+        "legit_count": 0
       },
-      "Scam": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 499.0
+      "hindi": {
+        "samples": 211,
+        "accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "scam_count": 0,
+        "legit_count": 211
       },
-      "accuracy": 1.0,
-      "macro avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 726.0
+      "hinglish": {
+        "samples": 112,
+        "accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "scam_count": 95,
+        "legit_count": 17
       },
-      "weighted avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 726.0
-      }
-    }
-  },
-  "Multinomial Naive Bayes": {
-    "validation_metrics": {
-      "accuracy": 1.0,
-      "precision_macro": 1.0,
-      "precision_weighted": 1.0,
-      "recall_macro": 1.0,
-      "recall_weighted": 1.0,
-      "f1_macro": 1.0,
-      "f1_weighted": 1.0,
-      "confusion_matrix": [
-        [
-          227,
-          0
-        ],
-        [
-          0,
-          499
-        ]
-      ]
-    },
-    "validation_report": {
-      "Legitimate": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 227.0
-      },
-      "Scam": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 499.0
-      },
-      "accuracy": 1.0,
-      "macro avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 726.0
-      },
-      "weighted avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 726.0
-      }
-    }
-  },
-  "Linear SVM": {
-    "validation_metrics": {
-      "accuracy": 1.0,
-      "precision_macro": 1.0,
-      "precision_weighted": 1.0,
-      "recall_macro": 1.0,
-      "recall_weighted": 1.0,
-      "f1_macro": 1.0,
-      "f1_weighted": 1.0,
-      "confusion_matrix": [
-        [
-          227,
-          0
-        ],
-        [
-          0,
-          499
-        ]
-      ]
-    },
-    "validation_report": {
-      "Legitimate": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 227.0
-      },
-      "Scam": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 499.0
-      },
-      "accuracy": 1.0,
-      "macro avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 726.0
-      },
-      "weighted avg": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
-        "support": 726.0
+      "telugu": {
+        "samples": 201,
+        "accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "scam_count": 201,
+        "legit_count": 0
       }
     }
   }

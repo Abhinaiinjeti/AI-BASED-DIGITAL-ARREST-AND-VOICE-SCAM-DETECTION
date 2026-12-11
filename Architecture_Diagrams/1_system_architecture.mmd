@@ -1,0 +1,72 @@
+graph TB
+    subgraph Client_Layer ["Client Presentation Layer (React 19 + Vite)"]
+        UI_Home["Home & Live Status View"]
+        UI_Text["Text Analysis Studio"]
+        UI_Voice["Voice Analysis Studio (Web Audio API Recorder)"]
+        UI_Dash["Telemetry & Real-Time Dashboard (Recharts)"]
+        UI_History["Audit History View"]
+        UI_About["Academic Report & Specifications"]
+    end
+
+    subgraph API_Gateway ["FastAPI Application Gateway (Uvicorn Async ASGI)"]
+        Router["APIRouter (/api)"]
+        Route_Health["GET /api/health"]
+        Route_Models["GET /api/models/info"]
+        Route_Text["POST /api/analyze/text"]
+        Route_Audio["POST /api/analyze/audio"]
+        Route_History["GET / DELETE /api/history"]
+        Route_Stats["GET /api/stats"]
+    end
+
+    subgraph Audio_Subsystem ["Audio Ingestion & ASR Engine"]
+        FFmpeg_Val["Audio Validator & FFmpeg Transcoder (16kHz Mono PCM WAV)"]
+        RMS_Energy["RMS Energy Silence Detector (Threshold = 0.001)"]
+        Whisper_ASR["Faster-Whisper Engine (base, CPU int8, ASR)"]
+    end
+
+    subgraph NLP_Linguistic ["NLP & Linguistic Preprocessing"]
+        Lang_ID["Script & Phonetic Language Identifier (English, Hindi, Telugu, Hinglish)"]
+        Text_Clean["Domain-Preserving Preprocessor (NFC, Entity Masking, Script Retention)"]
+    end
+
+    subgraph ML_Inference ["Transformer & Category Inference Engine"]
+        XLM_Tok["XLM-RoBERTa Tokenizer (SentencePiece, Max Len=128)"]
+        XLM_Model["Fine-Tuned XLM-RoBERTa-base (PyTorch CPU, 12 Layers)"]
+        Cat_Classifier["Multiclass Category Classifier (Linear Support Vector Model)"]
+    end
+
+    subgraph Decision_Support ["Explainable Risk & Decision Support Engine"]
+        Rule_Engine["Digital Arrest Indicator Engine (6 Extortion Dimensions)"]
+        Risk_Engine["Multi-Factor Risk Scoring Engine (0-100 Score, Tiers, Penalties)"]
+        Advisory["Contextual Legal Advisory (1930 / cybercrime.gov.in)"]
+    end
+
+    subgraph Storage_Layer ["Persistent Storage Layer"]
+        DB[(Local SQLite Database: scam_detection.db)]
+        Model_Files["Model Weights: models/xlm_roberta/model.safetensors (1.11 GB)"]
+    end
+
+    UI_Text --> Route_Text
+    UI_Voice --> Route_Audio
+    UI_Dash --> Route_Stats
+    UI_History --> Route_History
+
+    Route_Audio --> FFmpeg_Val
+    FFmpeg_Val --> RMS_Energy
+    RMS_Energy --> Whisper_ASR
+    Whisper_ASR --> Text_Clean
+
+    Route_Text --> Lang_ID
+    Route_Text --> Text_Clean
+
+    Text_Clean --> XLM_Tok
+    XLM_Tok --> XLM_Model
+    Text_Clean --> Cat_Classifier
+    Text_Clean --> Rule_Engine
+
+    XLM_Model --> Risk_Engine
+    Cat_Classifier --> Risk_Engine
+    Rule_Engine --> Risk_Engine
+    Risk_Engine --> Advisory
+    Advisory --> DB
+    XLM_Model -.-> Model_Files

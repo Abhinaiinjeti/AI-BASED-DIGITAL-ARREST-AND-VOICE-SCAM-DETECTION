@@ -1,0 +1,19 @@
+Dataset_Split,Metric,Value,Details
+Held-Out Test Set (N=726),Accuracy,1.0000 (100.00%),"CI: [0.9949, 1.0000]"
+Held-Out Test Set (N=726),Macro Precision,1.0000 (100.00%),Zero false positives
+Held-Out Test Set (N=726),Weighted Precision,1.0000 (100.00%),Zero false positives
+Held-Out Test Set (N=726),Macro Recall,1.0000 (100.00%),Zero false negatives
+Held-Out Test Set (N=726),Weighted Recall,1.0000 (100.00%),Zero false negatives
+Held-Out Test Set (N=726),Macro F1-Score,1.0000 (100.00%),Unweighted mean across classes
+Held-Out Test Set (N=726),Weighted F1-Score,1.0000 (100.00%),Weighted by class support
+Held-Out Test Set (N=726),True Positives (TP - Scam),498,498 out of 498 scams correctly detected
+Held-Out Test Set (N=726),True Negatives (TN - Legit),228,228 out of 228 legit correctly passed
+Held-Out Test Set (N=726),False Positives (FP),0,Zero benign messages flagged as scam
+Held-Out Test Set (N=726),False Negatives (FN),0,Zero scams missed on held-out split
+Validation Set (N=726),Validation Accuracy,1.0000 (100.00%),726 / 726 samples
+Validation Set (N=726),Validation Macro F1,1.0000 (100.00%),Used for model checkpointing
+Validation Set (N=726),Validation True Positives,499,499 out of 499
+Validation Set (N=726),Validation True Negatives,227,227 out of 227
+Inference Latency,Average Latency per Sample,355.11 ms,Measured on CPU with batch_size=32
+Model Artifacts,Model File Size on Disk,"1,112.2 MB (1.11 GB)",model.safetensors
+Model Artifacts,Tokenizer File Size on Disk,17.1 MB,tokenizer.json (SentencePiece)

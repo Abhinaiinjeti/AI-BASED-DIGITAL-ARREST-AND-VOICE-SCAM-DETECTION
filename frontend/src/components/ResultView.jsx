@@ -95,6 +95,23 @@ export default function ResultView({ result, onReset }) {
             <div className="flex items-center justify-between py-1.5 border-b border-slate-800/80">
               <span className="text-slate-400 flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Model Architecture</span>
+              </span>
+              <span className="font-mono font-bold text-cyan-300 text-[11px]">
+                {result.model_used || 'XLM-RoBERTa-base'}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between py-1.5 border-b border-slate-800/80">
+              <span className="text-slate-400">Inference Latency</span>
+              <span className="font-mono text-emerald-400 font-bold text-[11px]">
+                ⚡ {result.inference_time_ms != null ? `${result.inference_time_ms} ms` : '< 1 ms'}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between py-1.5 border-b border-slate-800/80">
+              <span className="text-slate-400 flex items-center gap-1.5">
+                <ShieldAlert className="w-3.5 h-3.5 text-cyan-400" />
                 <span>ML Classification</span>
               </span>
               <span className={`font-mono font-bold px-2 py-0.5 rounded text-[11px] ${

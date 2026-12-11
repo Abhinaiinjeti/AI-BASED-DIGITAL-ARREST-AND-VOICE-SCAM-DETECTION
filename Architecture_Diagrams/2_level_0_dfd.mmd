@@ -1,0 +1,9 @@
+flowchart TD
+    Citizen([User / Citizen / Analyst])
+    System((AI-Based Digital Arrest & Voice Scam Detection System))
+    LawEnforcement([National Cyber Crime Reporting Portal / I4C - 1930])
+
+    Citizen -- "Submits suspicious message text or call recording (WAV/MP3/OGG)" --> System
+    System -- "Returns Threat Level, Risk Score (0-100), Identified Indicators, Verbatim Quotes" --> Citizen
+    System -- "Provides formatted Incident Advisory directing to reporting hotline" --> Citizen
+    Citizen -- "Files verified fraud complaint with evidence" --> LawEnforcement

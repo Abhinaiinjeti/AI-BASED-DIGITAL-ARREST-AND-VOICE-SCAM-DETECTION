@@ -1,0 +1,33 @@
+graph LR
+    User((Citizen / Target Victim))
+    Analyst((Cybersecurity Analyst))
+
+    subgraph System_Boundary ["AI-Based Digital Arrest & Voice Scam Detection Platform"]
+        UC1["UC-1: Analyze Suspicious Text Message"]
+        UC2["UC-2: Upload Audio / Call Recording"]
+        UC3["UC-3: Record Live Audio via Web Microphone"]
+        UC4["UC-4: Inspect Multi-Stage Visual Pipeline"]
+        UC5["UC-5: Review Threat Indicators & Quotes"]
+        UC6["UC-6: Access Emergency Guidance (1930)"]
+        UC7["UC-7: Export Analysis Report (JSON)"]
+        UC8["UC-8: Query Real-Time Telemetry Dashboard"]
+        UC9["UC-9: View Session Audit History"]
+        UC10["UC-10: Purge Local Session History"]
+        UC11["UC-11: Review Model Benchmark Telemetry"]
+    end
+
+    User --> UC1
+    User --> UC2
+    User --> UC3
+    User --> UC4
+    User --> UC5
+    User --> UC6
+    User --> UC7
+
+    Analyst --> UC1
+    Analyst --> UC2
+    Analyst --> UC5
+    Analyst --> UC8
+    Analyst --> UC9
+    Analyst --> UC10
+    Analyst --> UC11

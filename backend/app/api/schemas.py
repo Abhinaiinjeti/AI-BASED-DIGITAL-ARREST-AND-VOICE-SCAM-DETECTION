@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 class TextAnalysisRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=15000, description="Input message or conversation text")
     language: Optional[str] = Field(None, description="Optional manual language override")
+    model: Optional[str] = Field("xlm-roberta", description="Classification model architecture (XLM-RoBERTa-base)")
 
 
 class IndicatorItem(BaseModel):
@@ -71,6 +72,9 @@ class AnalysisResponse(BaseModel):
     pipeline_stages: List[PipelineStageInfo] = []
     diagnostics: Optional[AudioDiagnostics] = None
     error: Optional[str] = None
+    model_used: Optional[str] = "XLM-RoBERTa-base"
+    inference_time_ms: Optional[float] = 0.0
+    model_probabilities: Optional[Dict[str, float]] = None
 
 
 class HistoryItem(BaseModel):

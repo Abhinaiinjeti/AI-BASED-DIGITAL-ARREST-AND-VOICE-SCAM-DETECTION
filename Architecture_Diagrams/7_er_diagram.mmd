@@ -1,0 +1,25 @@
+erDiagram
+    ANALYSIS_HISTORY {
+        int id PK "Auto-increment primary key"
+        text timestamp "ISO 8601 execution timestamp"
+        text input_type "'text' or 'voice'"
+        text detected_language "English, Hindi, Telugu, Hinglish, uncertain"
+        text classification "'Scam' or 'Legitimate'"
+        text scam_category "police_digital_arrest, bank_kyc, etc."
+        text risk_level "'LOW', 'SUSPICIOUS', 'HIGH', 'VERY HIGH'"
+        int risk_score "Integer bounded 0 to 100"
+        real model_confidence "Transformer softmax probability 0.0-1.0"
+        int indicator_count "Count of coercive indicators triggered"
+        int is_digital_arrest "Binary flag 0 or 1"
+        real duration_seconds "Audio length if voice input"
+    }
+
+    DEMO_PRESETS {
+        text id PK "Preset identifier"
+        text title "Descriptive scenario name"
+        text category "Scam category ground truth"
+        text language "Target linguistic script"
+        text expected_risk "Expected risk tier"
+        text description "Contextual threat scenario"
+        text text "Verbatim test message"
+    }

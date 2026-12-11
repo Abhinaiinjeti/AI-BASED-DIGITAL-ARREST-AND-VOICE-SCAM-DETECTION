@@ -3,12 +3,16 @@ API Endpoints Router
 AI-BASED DIGITAL ARREST AND VOICE SCAM DETECTION
 """
 
+import json
 import os
 import shutil
 import tempfile
 from pathlib import Path
 from typing import List, Optional
 from fastapi import APIRouter, File, UploadFile, Form, HTTPException, Query
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+MODELS_DIR = PROJECT_ROOT / "models"
 
 from backend.app.api.schemas import (
     TextAnalysisRequest,
@@ -73,11 +77,12 @@ def build_pipeline_stages(
         output_summary=f"{len(ml_pred['cleaned_text'].split())} normalized tokens",
     ))
 
-    # Stage 3: TF-IDF & ML Classification
+    # Stage 3: Multilingual Transformer (XLM-RoBERTa-base) Classification
+    lat_ms = ml_pred.get("inference_time_ms", 0.0)
     stages.append(PipelineStageInfo(
         stage_id="ml_classifier",
-        name="TF-IDF & ML Classifier",
-        description="Vectorized and classified via trained model",
+        name="Multilingual Transformer (XLM-RoBERTa-base)",
+        description=f"Contextual subword representation & classification ({lat_ms:.1f}ms latency)",
         status="completed",
         output_summary=f"{ml_pred['label']} ({ml_pred['confidence']*100:.1f}% confidence)",
     ))
@@ -110,8 +115,8 @@ def health_check():
     return {
         "status": "online",
         "project_title": "AI-BASED DIGITAL ARREST AND VOICE SCAM DETECTION",
-        "model_loaded": predictor.classifier is not None,
-        "selected_model": predictor.metadata.get("selected_model", "Unknown"),
+        "model_loaded": predictor.model is not None,
+        "selected_model": "FacebookAI/xlm-roberta-base",
         "whisper_ready": True,
     }
 
@@ -120,7 +125,14 @@ def health_check():
 def get_model_info():
     """Return trained model metadata and benchmark evaluation stats."""
     predictor = get_predictor()
-    return predictor.metadata
+    return {
+        **predictor.metadata,
+        "selected_model": "FacebookAI/xlm-roberta-base",
+        "architecture": "Multilingual Transformer (XLM-RoBERTa)",
+        "available_models": [
+            {"id": "xlm-roberta", "name": "XLM-RoBERTa-base (Proposed Transformer)", "type": "transformer"}
+        ],
+    }
 
 
 @router.post("/analyze/text", response_model=AnalysisResponse)
@@ -145,8 +157,8 @@ def analyze_text(request: TextAnalysisRequest):
     else:
         lang_info = language_service.detect_language(raw_text)
 
-    # 2. ML Prediction (TF-IDF + Classifier)
-    ml_pred = predictor.predict(raw_text)
+    # 2. ML / Transformer Prediction
+    ml_pred = predictor.predict(raw_text, model_name=request.model)
 
     # 3. Rule-based Digital Arrest Indicator Engine
     indicators_raw = indicator_engine.scan_indicators(raw_text)
@@ -193,6 +205,9 @@ def analyze_text(request: TextAnalysisRequest):
         indicators=indicator_items,
         recommendation=risk_res["recommendation"],
         pipeline_stages=stages,
+        model_used=ml_pred.get("model_used", "XLM-RoBERTa-base"),
+        inference_time_ms=ml_pred.get("inference_time_ms", 0.0),
+        model_probabilities=ml_pred.get("model_probabilities", None),
     )
 
 
@@ -200,6 +215,7 @@ def analyze_text(request: TextAnalysisRequest):
 async def analyze_audio(
     file: UploadFile = File(...),
     language: Optional[str] = Form(None),
+    model: Optional[str] = Form("xlm-roberta"),
 ):
     """
     Execute full voice analysis pipeline:
@@ -247,11 +263,11 @@ async def analyze_audio(
         detected_lang = transcription.get("detected_language", "English")
         lang_conf = transcription.get("language_confidence", 0.95)
 
-        # Downstream NLP & ML Classification
+        # Downstream NLP & ML / Transformer Classification
         try:
             predictor = get_predictor()
             lang_info = language_service.detect_language(transcript_text)
-            ml_pred = predictor.predict(transcript_text)
+            ml_pred = predictor.predict(transcript_text, model_name=model)
             indicators_raw = indicator_engine.scan_indicators(transcript_text)
             indicator_items = [IndicatorItem(**ind) for ind in indicators_raw]
             risk_res = risk_engine.calculate_risk(ml_pred, indicators_raw)
@@ -309,6 +325,9 @@ async def analyze_audio(
             recommendation=risk_res["recommendation"],
             pipeline_stages=stages,
             diagnostics=transcription.get("diagnostics"),
+            model_used=ml_pred.get("model_used", "XLM-RoBERTa-base"),
+            inference_time_ms=ml_pred.get("inference_time_ms", 0.0),
+            model_probabilities=ml_pred.get("model_probabilities", None),
         )
 
     finally:

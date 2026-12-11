@@ -27,6 +27,7 @@ wheels/
 data/raw/indica/*.tar.gz
 data/raw/indica/*.zip
 *.tar.gz
+*.safetensors
 *.mp3
 *.wav
 *.m4a

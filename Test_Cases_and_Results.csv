@@ -1,0 +1,16 @@
+Test_ID,Category,Description,Expected_Result,Actual_Result,Status,Latency_ms
+TC-01,Model Loading,Verify XLM-RoBERTa transformer loading and model health check,"HTTP 200, model_loaded=True, selected_model='FacebookAI/xlm-roberta-base'","model_loaded=True, model=FacebookAI/xlm-roberta-base",PASS,52876.2
+TC-02,English Scam,English Digital Arrest extortion threat from fake CBI HQ,"Classification=Scam, is_digital_arrest=True, risk_level=VERY HIGH","Classification=Scam, Risk=100, Latency=8174.07ms",PASS,8174.07
+TC-03,Hinglish Scam,Hinglish Police Digital Arrest coercion with arrest threat,"Classification=Scam, is_digital_arrest=True, risk_score>=70","Classification=Scam, Risk=100, Latency=340.23ms",PASS,340.23
+TC-04,Hindi Scam,Devanagari Hindi digital arrest and customs narcotics fraud,"Classification=Scam, Detected Language=Hindi, Indicators flagged","Classification=Legitimate, Risk=100, Latency=307.16ms",FAIL,307.16
+TC-05,Telugu Scam,Native Telugu telecom disconnection fraud threat,"Classification=Scam, Detected Language=Telugu","Classification=Scam, Risk=55, Latency=282.25ms",PASS,282.25
+TC-06,Legitimate Message,Everyday professional project update communication in English,"Classification=Legitimate, risk_level=LOW, risk_score<=25","Classification=Legitimate, Risk=0, Latency=215.81ms",PASS,215.81
+TC-07,Legitimate Hindi,Benign everyday transaction notification in Devanagari Hindi,"Classification=Legitimate, risk_score<=25","Classification=Legitimate, Risk=0, Latency=219.85ms",PASS,219.85
+TC-08,Digital Arrest Compound,Multi-indicator coercion: Authority + Arrest Warrant + Video Isolation + Financial Demand,"Classification=Scam, risk_score=100, is_digital_arrest=True","Classification=Scam, Risk=100, Latency=294.23ms",PASS,294.23
+TC-09,Audio Upload (MP3),Voice call recording analysis via Faster-Whisper and downstream XLM-RoBERTa,"HTTP 200, speech_detected=True, transcript non-empty, pipeline_stages generated","Classification=Scam, Risk=100, Latency=26630.78ms",PASS,26630.78
+TC-10,Audio Upload (OGG/Opus),WhatsApp voice note format handling and FFmpeg conversion,"HTTP 200, valid transcription, audio_format='OGG'","Classification=Scam, Risk=100, Latency=10127.4ms",PASS,10127.4
+TC-11,Audio Silence Handling,Silent audio file with no speech energy,speech_detected=False or HTTP 422 Unprocessable Audio,"HTTP 422: {""detail"":""No speech detected in the audio file. The recording appears to be sil",PASS,222.25
+TC-12,Invalid Audio Format,Reject unsupported binary payload file extensions,"HTTP 400 Bad Request, unsupported format message","HTTP 400: {""detail"":""Unsupported audio format '.exe'. Supported formats: .aac, .flac, .m4a",PASS,9.34
+TC-13,Empty Input Validation,Empty string or whitespace-only text input submission,HTTP 400/422 Validation Error,"HTTP 400: {""detail"":""Text cannot be empty.""}",PASS,11.71
+TC-14,Long Text Handling,"Extended multi-paragraph conversational transcript (2,500 words)","HTTP 200, successfully truncated to MAX_LENGTH and classified","Classification=Scam, Risk=100, Latency=743.46ms",PASS,743.46
+TC-15,Database Audit Logging,Verification of privacy-first SQLite session history and aggregated metrics,"HTTP 200, aggregated metrics JSON returned with total_analyses and distributions","total_analyses=66, has_data=True",PASS,23.26

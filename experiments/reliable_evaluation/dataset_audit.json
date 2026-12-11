@@ -1,0 +1,59 @@
+{
+  "total_merged_records": 4840,
+  "class_distribution_merged": {
+    "legitimate_0": 1516,
+    "scam_1": 3324
+  },
+  "records_by_source": {
+    "indica_indif": 4097,
+    "indian_cyber_scam_10k": 743
+  },
+  "records_by_language": {
+    "hindi": 1406,
+    "english": 1349,
+    "telugu": 1342,
+    "hinglish": 743
+  },
+  "source_language_label_crosstab": {
+    "indian_cyber_scam_10k": {
+      "hinglish": {
+        "legitimate_0": 110,
+        "scam_1": 633,
+        "total": 743
+      }
+    },
+    "indica_indif": {
+      "english": {
+        "legitimate_0": 0,
+        "scam_1": 1349,
+        "total": 1349
+      },
+      "hindi": {
+        "legitimate_0": 1406,
+        "scam_1": 0,
+        "total": 1406
+      },
+      "telugu": {
+        "legitimate_0": 0,
+        "scam_1": 1342,
+        "total": 1342
+      }
+    }
+  },
+  "duplication_audit": {
+    "raw_indian_scam_rows": 10000,
+    "raw_indian_scam_unique_texts": 743,
+    "raw_indian_scam_duplicates_purged": 9257,
+    "merged_unique_cleaned": 4840,
+    "merged_exact_duplicates_across_splits": 0,
+    "hinglish_near_duplicates_gte_0_85": 501,
+    "hinglish_near_duplicates_gte_0_90": 282
+  },
+  "missing_and_invalid_records": {
+    "missing_texts": 0,
+    "missing_cleaned_texts": 0,
+    "missing_labels": 0,
+    "invalid_labels": 0
+  },
+  "confounding_assessment": "CRITICAL METHODOLOGICAL ISSUE DETECTED IN INDICA SUBSET: In ml/data/clean_and_merge.py, the INDICA dataset was ingested with deterministic source-to-label assignment: English (N=1,349) -> 100% scam (0 legitimate); Hindi (N=1,406) -> 100% legitimate (0 scam); Telugu (N=1,342) -> 100% scam (0 legitimate). This creates complete collinearity between language/script and target label. Testing on this subset evaluates language identification, NOT fraud semantics."
+}

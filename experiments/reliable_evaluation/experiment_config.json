@@ -1,0 +1,36 @@
+{
+  "environment": {
+    "python_version": "3.12.10",
+    "scikit_learn_version": "1.9.0",
+    "pandas_version": "2.3.3",
+    "numpy_version": "2.4.6",
+    "joblib_version": "1.5.3",
+    "matplotlib_version": "3.11.0",
+    "platform": "win32"
+  },
+  "random_seed": 42,
+  "input_files_sha256": {
+    "processed_merged_dataset": "f741da83228ae470697bd503979f8eab4383f37fe0877a8029fcb1571a27086b",
+    "raw_indian_scam_dataset": "4140227408ac907c2b9d4c3ae40a211a7ef482f5c857a6f376b3a8ec55c59547"
+  },
+  "tfidf_hyperparameters": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 5000,
+    "sublinear_tf": true,
+    "fit_split": "train_only"
+  },
+  "candidate_models": [
+    "Logistic Regression (C=1.0, max_iter=1000)",
+    "Multinomial Naive Bayes (alpha=1.0)",
+    "Linear SVM Calibrated (LinearSVC C=1.0, CalibratedClassifierCV sigmoid)",
+    "Linear SVM Uncalibrated (LinearSVC C=1.0, decision_function)"
+  ],
+  "selected_model": {
+    "name": "Multinomial Naive Bayes",
+    "selection_criterion": "Validation Macro F1 (tiebreaker Balanced Accuracy)"
+  }
+}

@@ -1,0 +1,6 @@
+Language,Script,Test_Samples,Scam_Count,Legit_Count,Accuracy,Precision_Macro,Recall_Macro,F1_Macro,F1_Weighted,Scientific_Caveat
+English,Latin,202,202,0,100.00%,100.00%,100.00%,100.00%,100.00%,Monoclass in INDICA subset (100% scam)
+Hindi,Devanagari,211,0,211,100.00%,100.00%,100.00%,100.00%,100.00%,Monoclass in INDICA subset (100% legit)
+Telugu,Telugu,201,201,0,100.00%,100.00%,100.00%,100.00%,100.00%,Monoclass in INDICA subset (100% scam)
+Hinglish,Latin / Romanized,112,95,17,100.00%,100.00%,100.00%,100.00%,100.00%,Biclass distribution; high template redundancy in 10k raw data
+All Combined,Multilingual,726,498,228,100.00%,100.00%,100.00%,100.00%,100.00%,Evaluated on stratified held-out split (N=726)

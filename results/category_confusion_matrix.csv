@@ -1,0 +1,11 @@
+True Label,Pred_aadhaar,Pred_amazon,Pred_bank_kyc,Pred_customer_service_impersonation,Pred_lottery,Pred_none,Pred_police_blackmail,Pred_police_digital_arrest,Pred_relative,Pred_telugu_telecom_fraud
+Actual_aadhaar,0,0,1,0,0,0,0,0,0,0
+Actual_amazon,0,1,1,0,0,0,0,0,1,0
+Actual_bank_kyc,0,0,0,0,1,0,0,0,1,0
+Actual_customer_service_impersonation,0,0,0,202,0,0,0,0,0,0
+Actual_lottery,1,0,0,0,2,0,0,0,2,0
+Actual_none,1,0,0,0,0,227,0,0,0,0
+Actual_police_blackmail,0,0,0,0,0,0,13,0,0,0
+Actual_police_digital_arrest,0,0,0,0,0,0,0,65,0,0
+Actual_relative,0,2,2,0,1,0,0,0,1,0
+Actual_telugu_telecom_fraud,0,0,0,0,0,0,0,0,0,201
