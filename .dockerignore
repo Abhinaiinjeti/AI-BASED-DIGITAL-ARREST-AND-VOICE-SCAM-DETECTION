@@ -11,3 +11,10 @@ frontend/dist/
 scratch/
 docs/
 *.md
+*.csv
+Architecture_Diagrams/
+experiments/
+results/
+data/raw/
+data/processed/
+backend/data/

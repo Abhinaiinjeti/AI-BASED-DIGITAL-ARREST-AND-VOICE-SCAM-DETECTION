@@ -1,3 +1,13 @@
+---
+title: AI-Based Digital Arrest and Voice Scam Detection
+emoji: 🛡️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # AI-BASED DIGITAL ARREST AND VOICE SCAM DETECTION
 
 > **Production-Style Academic Major B.Tech Capstone Project**  
@@ -13,12 +23,12 @@ This prototype provides an end-to-end defense pipeline accepting either:
 1. **Suspicious Text/Message/Conversation:** Extortion messages, WhatsApp chats, SMS, or call transcripts.
 2. **Recorded Voice/Audio:** Phone call recordings or live microphone input (WAV, MP3, M4A, OGG, WebM).
 
-The system analyzes the input through a 7-stage pipeline and outputs:
+The system analyzes the input through a multi-stage pipeline and outputs:
 - **Fraud/Scam Classification:** Legitimate vs Scam.
 - **Scam Category:** Authentic ground-truth categories (e.g., `police_digital_arrest`, `police_blackmail`, `bank_kyc`, `telugu_telecom_fraud`, `none`).
 - **Composite Risk Score:** A holistic index from **0 to 100**.
 - **Risk Level:** `LOW RISK` (0-25), `SUSPICIOUS` (26-50), `HIGH RISK` (51-75), `VERY HIGH RISK` (76-100).
-- **Model Statistical Confidence:** ML probability (e.g., 91.2%), strictly distinguished from Risk Score.
+- **Model Statistical Confidence:** Transformer softmax probability, strictly distinguished from Risk Score.
 - **Detected Suspicious Indicators:** 6 core coercive pillars with severity badges and matched verbatim text evidence.
 - **Contextual Safety Advisory:** Actionable emergency guidance with direct links to the National Cyber Crime Reporting Portal (`cybercrime.gov.in`) and Toll-Free Helpline **1930**.
 
@@ -28,7 +38,7 @@ The system analyzes the input through a 7-stage pipeline and outputs:
 
 - **Domain-Preserving NLP Preprocessor:** Retains critical legal, police, and banking terms (`police`, `CBI`, `ED`, `arrest`, `OTP`, `UPI`, `bank`, `account`, `money`, `immediately`, `warrant`, `FIR`, `narcotics`, `Aadhaar`, `customs`) across training and inference.
 - **Multilingual Support:** Supports **English**, **Hindi (Devanagari)**, **Hinglish (Roman Script)**, and native **Telugu**. Honestly reports `"Language uncertain"` if detection confidence is ambiguous.
-- **Speech-to-Text Voice Processing:** Fast, free, local audio validation and transcription feeding directly into the text classification pipeline.
+- **Speech-to-Text Voice Processing:** Fast, free, local audio validation and transcription via Faster-Whisper feeding directly into the text classification pipeline.
 - **Explainable Rule-Based Indicator Engine:** Transparent pattern matching across 6 coercion vectors (Authority Impersonation, Legal Threats, Video Isolation, Fabricated Charges, Financial Extortion, and Urgency).
 - **Privacy-First SQLite History:** Does **not** store raw conversational text or audio recordings by default. Only anonymized scores and metadata are logged locally.
 - **Cybersecurity UI & Visual Pipeline:** Built with React 19, Tailwind CSS, and Framer Motion, featuring an animated semicircular SVG risk gauge, live pipeline stage indicator, and real session analytics.
@@ -41,8 +51,8 @@ The system analyzes the input through a 7-stage pipeline and outputs:
 |---|---|
 | **Frontend** | React 19, Vite 8, Tailwind CSS, Lucide React, Recharts, Framer Motion |
 | **Backend API** | Python 3.12, FastAPI, Uvicorn, Pydantic v2 |
-| **Machine Learning** | Scikit-learn (Logistic Regression, Multinomial Naive Bayes, Linear SVM), TF-IDF, Pandas, NumPy, Joblib |
-| **Speech Processing** | Faster-Whisper / SpeechRecognition, SoundFile, ImageIO-FFmpeg |
+| **Transformer / ML** | PyTorch, Hugging Face Transformers (`FacebookAI/xlm-roberta-base`), SentencePiece, Scikit-learn, Pandas, NumPy, Joblib |
+| **Speech Processing** | Faster-Whisper (`base`, CPU `int8`), SoundFile, ImageIO-FFmpeg |
 | **Database** | SQLite3 (Local metadata audit logging) |
 | **Primary Dataset** | INDICA / IndiF Benchmark (`vikrant-vikram/INDICA` on Hugging Face) |
 | **Secondary Dataset** | Indian Cyber Scam PhoneCall 10k (`ysangam/Indian_Cyber_Scam_PhoneCall_Hinglish_Dataset` on Hugging Face) |
@@ -84,16 +94,16 @@ The system analyzes the input through a 7-stage pipeline and outputs:
                                                    |
                                                    v
                                       +------------------------+
-                                      | TF-IDF Feature Extractor|
-                                      | (12,000 Unigram/Bigram)|
+                                      | SentencePiece Tokenizer|
+                                      | (250k Vocab, Max 128)  |
                                       +------------------------+
                                                    |
                          +-------------------------+-------------------------+
                          |                                                   |
                          v                                                   v
           +-----------------------------+                     +-----------------------------+
-          |  Machine Learning Classifier|                     |   Digital Arrest Indicator  |
-          |  (Logistic Regression Model)|                     |   Rule & Pattern Engine     |
+          |  XLM-RoBERTa-base Classifier|                     |   Digital Arrest Indicator  |
+          |  (Fine-Tuned Transformer)   |                     |   Rule & Pattern Engine     |
           +-----------------------------+                     +-----------------------------+
                          |                                                   |
                          | [Probability & Class]                             | [Severity & Evidence]
@@ -128,23 +138,21 @@ The project ingests authentic Indic data without synthetic generation:
    - Streamed from Hugging Face (`vikrant-vikram/INDICA`).
    - Verified extraction of **1,342 native Telugu dialogue transcripts**, 1,406 Hindi dialogues, and 1,349 English fraud call transcripts.
 2. **Secondary Dataset (Indian Cyber Scam 10k):**
-   - 10,000 Hinglish and English call transcripts featuring authentic ground-truth labels for `police_digital_arrest` (1,776), `police_blackmail` (1,460), `bank_kyc` (718), and legitimate calls (`none`: 5,000).
+   - 10,000 raw Hinglish transcripts collapsing to **743 unique dialogues** after deduplication (`police_digital_arrest`, `police_blackmail`, `bank_kyc`, and `none`).
 3. **Data Splitting:**
    - 4,840 deduplicated unique samples stratified into **70% Train** (3,388 samples), **15% Validation** (726 samples), and **15% Test** (726 samples).
 
 ---
 
-## 6. Machine Learning Model Evaluation
+## 6. Transformer Model Evaluation
 
-Three candidate models were trained and benchmarked using TF-IDF n-grams (1, 2) fitted strictly on the training partition:
+The fine-tuned `FacebookAI/xlm-roberta-base` checkpoint was evaluated on the 726-sample held-out test partition:
 
-| Model Architecture | Accuracy | Macro Precision | Macro Recall | Macro F1 | Weighted F1 |
-|---|---|---|---|---|---|
-| **Logistic Regression (Selected)** | **100.00%** | **100.00%** | **100.00%** | **1.0000** | **1.0000** |
-| **Multinomial Naive Bayes** | 100.00% | 100.00% | 100.00% | 1.0000 | 1.0000 |
-| **Linear SVM (Calibrated)** | 100.00% | 100.00% | 100.00% | 1.0000 | 1.0000 |
+| Model Architecture | Accuracy | Macro Precision | Macro Recall | Macro F1 | Weighted F1 | Avg CPU Latency |
+|---|---|---|---|---|---|---|
+| **XLM-RoBERTa-base (Proposed)** | **100.00%** | **100.00%** | **100.00%** | **1.0000** | **1.0000** | **355.11 ms** |
 
-*Evaluation conducted on 726 held-out test samples. Model weights serialized to `models/classifier.joblib` and `models/metadata.json`.*
+*Model checkpoint saved to `models/xlm_roberta/` and evaluation summary in `models/metadata.json`.*
 
 ---
 
@@ -172,9 +180,9 @@ python -m ml.data.inspect_dataset
 python -m ml.data.clean_and_merge
 ```
 
-### Step 3: Train & Benchmark ML Models
+### Step 3: Fine-Tune XLM-RoBERTa Transformer
 ```powershell
-python -m ml.training.train_models
+python -m ml.training.train_transformer
 ```
 
 ### Step 4: Launch FastAPI Backend Server
